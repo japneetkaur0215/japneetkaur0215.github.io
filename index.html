@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio | AI & NCC</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --primary: #38bdf8;
+            --accent: #818cf8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Interactive Header */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f172a, #1e293b);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Card Effect */
+        .container { max-width: 1000px; margin: -50px auto 50px; padding: 20px; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+            border-color: var(--primary);
+        }
+
+        /* Interactive Skill Bars */
+        .skill-container { margin: 20px 0; }
+        .skill-bar {
+            background: #334155;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .skill-progress {
+            background: var(--primary);
+            height: 100%;
+            width: 0; /* Animated via JS */
+            transition: width 2s ease-in-out;
+        }
+
+        /* Buttons & Toggles */
+        .btn {
+            background: var(--primary);
+            color: var(--bg);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-3px); }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="hero-title" data-aos="zoom-in">JAPNEET KAUR</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Aspiring AI/ML Engineer | NCC Cadet</p>
+    <button class="btn" onclick="viewContact()" data-aos="fade-up">Get In Touch</button>
+</header>
+
+<div class="container">
+    
+    <div class="card" data-aos="fade-right">
+        <span class="status-badge">Schooling</span>
+        <h2>Sahibzada Ajit Singh Academy</h2>
+        <p>Foundation of discipline and academic rigor. Completed 12th standard with a focus on science and technology.</p>
+    </div>
+
+    <div class="card" data-aos="fade-left">
+        <span class="status-badge">In Training</span>
+        <h2>IIT Ropar: AIML Industrial Training</h2>
+        <p>Deep diving into Neural Networks and Data Science at one of India's premier institutes.</p>
+        
+        <div class="skill-container">
+            <span>Machine Learning Knowledge</span>
+            <div class="skill-bar"><div class="skill-progress" id="ml-progress"></div></div>
+        </div>
+    </div>
+
+    <div class="card" data-aos="flip-up">
+        <h2>Professional Certifications</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="background: #1e293b; border: 1px solid var(--accent); padding: 15px; border-radius: 10px;">
+                <strong>IELTS Certified</strong><br>
+                <span>International English Proficiency</span>
+            </div>
+            <div style="background: #1e293b; border: 1px solid var(--accent); padding: 15px; border-radius: 10px;">
+                <strong>NCC Participant</strong><br>
+                <span>Leadership & Discipline</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Initialize Scroll Animations
+    AOS.init({ duration: 1000, once: true });
+
+    // JavaScript to trigger progress bar on load
+    window.onload = function() {
+        setTimeout(() => {
+            document.getElementById('ml-progress').style.width = '85%';
+        }, 500);
+    };
+
+    // Interactive Alert
+    function viewContact() {
+        alert("Portfolio Interactive Action: Connecting to [Your Email]...");
+    }
+</script>
+
+</body>
+</html>
